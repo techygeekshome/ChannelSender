@@ -12,13 +12,21 @@
 [![Made by TechyGeeksHome](https://img.shields.io/badge/made%20by-TechyGeeksHome-b191f2)](https://techygeekshome.info)
 [![Support on Ko-fi](https://img.shields.io/badge/support-Ko--fi-ff5e5b)](https://ko-fi.com/techygeekshome)
 
-[Download](#%EF%B8%8F-download--install) · [Features](#-what-it-does) · [Set up](#-set-up) · [Privacy](#-privacy) · [License](#-license)
+[Download](#%EF%B8%8F-download--install) · [Features](#-what-it-does) · [Set up](#-set-up) · [Privacy](#-privacy) · [Full guide](https://techygeekshome.info/browser-extensions/channel-sender/) · [License](#-license)
 
 </div>
 
 ---
 
 See a picture on Instagram that belongs in your Telegram channel? Right click it, choose **Send picture to Telegram**, and it is posted there a second later. No downloading, no switching apps, no uploading.
+
+The full guide, with every step explained, is on [TechyGeeksHome](https://techygeekshome.info/browser-extensions/channel-sender/).
+
+## 📸 Screenshots
+
+<p float="left">
+  <img src="https://raw.githubusercontent.com/techygeekshome/ChannelSender/main/screenshots/channel-sender-settings.jpg" width="70%" />
+</p>
 
 ## ✨ What it does
 
