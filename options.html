@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Channel Sender for Instagram</title>
+<style>
+  body { font: 14px/1.5 system-ui, sans-serif; background: #17212b; color: #e8eef3; margin: 0; padding: 20px; width: 360px; }
+  h1 { font-size: 17px; margin: 0 0 14px; }
+  label { display: block; margin: 12px 0 4px; font-weight: 600; }
+  input[type=text], input[type=password] { width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 6px; border: 1px solid #2f3f50; background: #0e1621; color: #e8eef3; }
+  small { color: #8fa3b5; display: block; margin-top: 3px; }
+  .row { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+  .row label { margin: 0; font-weight: 400; }
+  .buttons { display: flex; gap: 8px; margin-top: 18px; }
+  button { flex: 1; padding: 9px; border: 0; border-radius: 6px; font-weight: 600; cursor: pointer; color: #fff; background: #2ea6ff; }
+  button.secondary { background: #2f3f50; }
+  #status { margin-top: 12px; min-height: 20px; }
+</style>
+</head>
+<body>
+  <h1>Channel Sender for Instagram</h1>
+
+  <label for="token">Bot token</label>
+  <input type="password" id="token" placeholder="123456789:ABC...">
+  <small>From @BotFather. Stored only in this browser.</small>
+
+  <label for="chatId">Channel</label>
+  <input type="text" id="chatId" placeholder="@yourchannel or -1001234567890">
+  <small>The bot must be an admin of the channel.</small>
+
+  <label for="caption">Caption (optional)</label>
+  <input type="text" id="caption" placeholder="Leave blank for no caption">
+
+  <div class="row">
+    <input type="checkbox" id="includeUser">
+    <label for="includeUser">Add the poster's username to the caption</label>
+  </div>
+
+  <div class="row">
+    <input type="checkbox" id="includeLink">
+    <label for="includeLink">Add the Instagram post link to the caption</label>
+  </div>
+
+  <div class="buttons">
+    <button id="save">Save</button>
+    <button id="test" class="secondary">Send test message</button>
+  </div>
+  <div id="status"></div>
+
+  <script src="options.js"></script>
+</body>
+</html>
