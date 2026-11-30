@@ -1,9 +1,12 @@
 name: Release
 
-# Pushing a tag like v1.0.0 builds the packages and publishes a GitHub release.
+# When manifest.json lands on main with a version that has no release yet,
+# build the packages and publish a GitHub release for it.
 on:
   push:
-    tags: ["v*"]
+    branches: [main]
+    paths: ["manifest.json", ".github/workflows/release.yml"]
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -13,12 +16,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Read version
+        id: v
+        run: echo "tag=v$(jq -r .version manifest.json)" >> "$GITHUB_OUTPUT"
       - name: Build packages
         run: ./build.sh
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.v.outputs.tag }}
         run: |
-          gh release create "$GITHUB_REF_NAME" dist/ChannelSender.zip dist/ChannelSender-chrome.zip dist/ChannelSender-edge.zip \
-            --title "Channel Sender for Instagram ${GITHUB_REF_NAME#v}" \
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists, nothing to do."
+            exit 0
+          fi
+          gh release create "$TAG" dist/ChannelSender.zip dist/ChannelSender-chrome.zip dist/ChannelSender-edge.zip \
+            --target "$GITHUB_SHA" \
+            --title "Channel Sender for Instagram ${TAG#v}" \
             --notes-file .github/RELEASE_NOTES.md
